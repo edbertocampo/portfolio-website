@@ -12,7 +12,7 @@ const ScrollButton = styled(motion.button)`
   background-color: var(--navy);
   color: var(--green);
   border: 1px solid var(--green);
-  border-radius: 4px;
+  border-radius: 0;
   display: flex;
   justify-content: center;
   align-items: center;

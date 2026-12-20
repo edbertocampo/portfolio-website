@@ -1,137 +1,99 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import Logo from '../common/Logo';
 
-const StyledSplashScreen = styled(motion.div)`
+const Screen = styled(motion.div)`
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  inset: 0;
   z-index: 9999;
-  overflow: hidden;
-  background: transparent;
+  pointer-events: none;
 `;
 
-const BackgroundSlice = styled(motion.div)`
+// Three Bauhaus-coloured panels sweep up after the dark curtain, one after another.
+const Panel = styled(motion.div)`
   position: absolute;
-  top: 0;
-  height: 100%;
-  width: ${props => 100 / props.count}%;
-  left: ${props => (100 / props.count) * props.index}%;
-  background: linear-gradient(
-    135deg, 
-    rgba(43, 69, 98, 1) 0%, 
-    var(--navy) 100%
-  );
-  background-size: ${props => props.count * 100}% 100%;
-  background-position: ${props => (props.index * 100) / (props.count - 1)}% 0;
-  z-index: 1;
+  inset: 0;
+  background: ${p => p.$color};
 `;
 
-const StyledText = styled(motion.h1)`
-  color: var(--lightest-slate);
-  font-family: var(--font-heading);
-  font-size: clamp(40px, 8vw, 80px);
-  font-weight: 600;
+const Curtain = styled(motion.div)`
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  z-index: 2;
-
-  .cursor {
-    display: inline-block;
-    width: 6px;
-    height: 1em;
-    background-color: var(--green);
-    margin-left: 5px;
-    animation: blink 1s step-end infinite;
-  }
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-  }
+  justify-content: center;
+  gap: 40px;
+  pointer-events: auto;
 `;
+
+const Terminal = styled(motion.div)`
+  width: min(320px, 80vw);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+
+  .line { display: flex; justify-content: space-between; margin-bottom: 10px; }
+  .prompt { color: var(--yellow); }
+  .bar { height: 2px; background: var(--line); overflow: hidden; }
+  .fill { height: 100%; background: var(--text); transform-origin: left; }
+`;
+
+const DURATION = 1.9; // seconds the mark stays on screen
 
 const SplashScreen = ({ finishLoading }) => {
-    const [text, setText] = useState('');
-    const [isDeleting, setIsDeleting] = useState(false);
-    const fullText = 'edbert.';
-    const sliceCount = 7;
-    const slices = Array.from({ length: sliceCount });
+  const reduce = useReducedMotion();
+  const [pct, setPct] = useState(0);
 
-    useEffect(() => {
-        let timer;
-        const handleTyping = () => {
-            if (!isDeleting) {
-                if (text.length < fullText.length) {
-                    setText(fullText.substring(0, text.length + 1));
-                    timer = setTimeout(handleTyping, 150);
-                } else {
-                    timer = setTimeout(() => setIsDeleting(true), 1000);
-                }
-            } else {
-                if (text.length > 0) {
-                    setText(fullText.substring(0, text.length - 1));
-                    timer = setTimeout(handleTyping, 100);
-                } else {
-                    finishLoading();
-                }
-            }
-        };
-
-        timer = setTimeout(handleTyping, 100);
-        return () => clearTimeout(timer);
-    }, [text, isDeleting, finishLoading]);
-
-    // Animation variants
-    const containerVariants = {
-        exit: {
-            transition: { staggerChildren: 0.1 }
-        }
+  useEffect(() => {
+    const total = reduce ? 400 : DURATION * 1000;
+    const start = performance.now();
+    let raf;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / total);
+      setPct(Math.round(p * 100));
+      if (p < 1) raf = requestAnimationFrame(tick);
+      else finishLoading();
     };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [finishLoading, reduce]);
 
-    const sliceVariants = {
-        initial: { y: "0%" },
-        exit: {
-            y: "-100%",
-            transition: {
-                duration: 0.6,
-                ease: [0.645, 0.045, 0.355, 1]
-            }
-        }
-    };
+  const sweep = (i) => ({
+    initial: { y: '0%' },
+    exit: { y: '-100%', transition: { duration: reduce ? 0 : 0.7, delay: reduce ? 0 : 0.08 * i, ease: [0.76, 0, 0.24, 1] } },
+  });
 
-    const textVariants = {
-        exit: {
-            opacity: 0,
-            transition: { duration: 0.2 }
-        }
-    };
-
-    return (
-        <StyledSplashScreen
-            variants={containerVariants}
-            initial="initial"
-            exit="exit"
+  return (
+    <Screen initial="initial" exit="exit" aria-hidden="true">
+      <Panel $color="var(--yellow)" variants={sweep(3)} />
+      <Panel $color="var(--blue)" variants={sweep(2)} />
+      <Panel $color="var(--red)" variants={sweep(1)} />
+      <Curtain variants={sweep(0)}>
+        <Logo height={96} animate={!reduce} />
+        <Terminal
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: reduce ? 0 : 0.5 }}
         >
-            {slices.map((_, i) => (
-                <BackgroundSlice
-                    key={i}
-                    index={i}
-                    count={sliceCount}
-                    variants={sliceVariants}
-                />
-            ))}
-            <StyledText variants={textVariants}>
-                {text}
-                <span className="cursor"></span>
-            </StyledText>
-        </StyledSplashScreen>
-    );
+          <div className="line">
+            <span><span className="prompt">~/edbert $</span> load portfolio</span>
+            <span>{pct}%</span>
+          </div>
+          <div className="bar">
+            <div className="fill" style={{ transform: `scaleX(${pct / 100})` }} />
+          </div>
+        </Terminal>
+      </Curtain>
+    </Screen>
+  );
+};
+
+SplashScreen.propTypes = {
+  finishLoading: PropTypes.func.isRequired,
 };
 
 export default SplashScreen;
