@@ -143,6 +143,15 @@ const GlobalStyles = createGlobalStyle`
     font: inherit;
   }
 
+  /* Native cursor is hidden only while the custom one is active (mouse devices) */
+  html.custom-cursor,
+  html.custom-cursor * {
+    cursor: none !important;
+  }
+  html.custom-cursor :is(input, textarea, select, [contenteditable="true"]) {
+    cursor: text !important;
+  }
+
   ::selection {
     background: var(--yellow);
     color: var(--bg);

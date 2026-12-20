@@ -12,6 +12,7 @@ import Projects from './components/Projects/Projects';
 import Contact from './components/Contact/Contact';
 import ErrorPage from './components/ErrorPage/ErrorPage';
 import ScrollToTop from './components/common/ScrollToTop';
+import CustomCursor from './components/common/CustomCursor';
 
 const Main = styled.main`
   max-width: var(--section-max-width);
@@ -27,6 +28,7 @@ function App() {
     <Router>
       <MotionConfig reducedMotion="user">
         <GlobalStyles />
+        <CustomCursor />
         <AnimatePresence>
           {loading && <SplashScreen key="splash" finishLoading={finishLoading} />}
         </AnimatePresence>
