@@ -1,335 +1,210 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { FiDownload } from 'react-icons/fi';
-import BytesToText from '../common/BytesToText';
 
-import { useState, useEffect } from 'react';
+const ROLES = ['Lecturer.', 'Web Developer.', 'VA Freelancer.'];
+export const RESUME_URL = '/Ocampo Edbert Resume.pdf';
 
-const TypewriterText = ({ startWrapper }) => {
-  const roles = ["Lecturer.", "Web Developer.", "VA Freelancer."];
-  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
-  const [hasStarted, setHasStarted] = useState(false);
-
-  useEffect(() => {
-    if (!startWrapper) return;
-
-    // Initial delay to wait for splash screen curtain to finish (approx 1.2s total animation)
-    // We add 1.5s to be safe and smooth
-    if (!hasStarted) {
-      const startTimer = setTimeout(() => setHasStarted(true), 1500);
-      return () => clearTimeout(startTimer);
-    }
-
-    const handleTyping = () => {
-      const i = loopNum % roles.length;
-      const fullText = roles[i];
-
-      setDisplayText(isDeleting
-        ? fullText.substring(0, displayText.length - 1)
-        : fullText.substring(0, displayText.length + 1)
-      );
-
-      setTypingSpeed(isDeleting ? 100 : 150);
-
-      if (!isDeleting && displayText === fullText) {
-        setTimeout(() => setIsDeleting(true), 2000); // Pause at end
-      } else if (isDeleting && displayText === '') {
-        setIsDeleting(false);
-        setLoopNum(loopNum + 1);
-        setTypingSpeed(500); // Pause before typing next
-      }
-    };
-
-    const timer = setTimeout(handleTyping, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, loopNum, roles, typingSpeed, startWrapper, hasStarted]);
-
-  return (
-    <span style={{ color: 'var(--slate)', fontWeight: '600' }}>
-      {displayText}
-      <span className="cursor" style={{ color: 'var(--green)', animation: 'blink 1s step-end infinite' }}>|</span>
-      <style>{`
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-      `}</style>
-    </span>
-  );
-};
-const StyledHeroSection = styled.section`
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  align-items: flex-start;
+const Section = styled.section`
   min-height: 100vh;
-  padding: 0 var(--section-padding-x);
-  max-width: var(--section-max-width);
-  margin: 0 auto;
-  width: 100%;
-  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+  padding: calc(var(--nav-height) + 48px) 0 80px;
 
-  @media (max-width: 768px) {
-    padding: 100px var(--section-padding-x) 60px;
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
     min-height: auto;
-    display: block;
-  }
-
-  @media (max-width: 480px) {
-    padding: 60px var(--section-padding-x) 30px;
-  }
-
-  @media (max-width: 360px) {
-    padding: 60px var(--section-padding-x) 40px;
-  }
-
-  @media (max-width: 320px) {
-    padding: 50px var(--section-padding-x) 30px;
+    padding-top: calc(var(--nav-height) + 40px);
   }
 `;
 
-const StyledGreeting = styled(motion.h1)`
-  margin: 0 0 clamp(12px, 3vh, 24px) 0;
-  color: var(--green);
-  font-family: var(--font-heading);
-  font-size: clamp(13px, 2vw, 16px);
-  font-weight: 400;
-  letter-spacing: 1px;
-
-  @media (max-width: 480px) {
-    font-size: 12px;
-    margin-bottom: clamp(6px, 1.5vh, 12px);
-  }
-`;
-
-const StyledName = styled(motion.h2)`
-  margin: 0;
-  font-size: clamp(40px, 8vw, 80px);
-  color: var(--lightest-slate);
-  line-height: 1.1;
-  width: 100%;
-
-  @media (max-width: 768px) {
-    font-size: clamp(35px, 7vw, 70px);
-  }
-
-  @media (max-width: 480px) {
-    font-size: clamp(30px, 6vw, 60px);
-  }
-
-  @media (max-width: 360px) {
-    font-size: clamp(28px, 5.5vw, 50px);
-  }
-`;
-
-const StyledSubtitle = styled(motion.h3)`
-  margin-top: clamp(12px, 3vh, 20px);
-  color: var(--slate);
-  line-height: 1.2;
-  font-size: clamp(26px, 5.5vw, 52px);
-  font-weight: 600;
-
-  @media (max-width: 768px) {
-    font-size: clamp(22px, 5vw, 45px);
-    margin-top: clamp(10px, 2vh, 16px);
-  }
-
-  @media (max-width: 480px) {
-    font-size: clamp(20px, 4.5vw, 38px);
-    margin-top: 10px;
-  }
-
-  @media (max-width: 360px) {
-    font-size: clamp(18px, 4vw, 32px);
-  }
-`;
-
-const StyledDescription = styled(motion.p)`
-  margin: clamp(15px, 3vw, 30px) 0 0;
-  max-width: 1000px;
-  color: var(--slate);
-  font-size: clamp(14px, 2.3vw, 18px);
-  line-height: 1.7;
-  text-align: left;
+const Copy = styled(motion.div)`
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 0 1px;
+  gap: 24px;
 
-  & > span {
-    display: block;
-    white-space: normal;
-    overflow-wrap: break-word;
-    word-break: normal;
-    width: 100%;
-    hyphens: auto;
+  .hello { color: var(--yellow); font-size: 16px; }
+
+  h1 {
+    font-size: clamp(80px, 14vw, 144px);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    span { color: var(--red); }
   }
 
-  @media (max-width: 768px) {
-    font-size: 15px;
-    line-height: 1.6;
-    gap: 8px;
+  .role {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(30px, 4.5vw, 48px);
+    line-height: 1.1;
+    color: var(--muted);
+    min-height: 1.1em;
+    strong { color: var(--text); font-weight: 700; }
   }
 
-  @media (max-width: 480px) {
-    font-size: 14px;
-    line-height: 1.5;
-    gap: 6px;
-    padding: 0;
-    
-    & > span {
-      line-height: 1.6;
-      hyphens: auto;
-    }
-
-    & > span:first-child {
-      margin-bottom: 4px;
-    }
+  .cursor {
+    display: inline-block;
+    width: 0.45em;
+    height: 0.9em;
+    margin-left: 4px;
+    vertical-align: -0.08em;
+    background: var(--yellow);
+    animation: blink 1s steps(1) infinite;
   }
 
-  @media (max-width: 375px) {
-    font-size: 13px;
-    line-height: 1.5;
-    gap: 4px;
-    
-    & > span {
-      overflow-wrap: break-word;
-      word-break: break-word;
-      hyphens: auto;
-      line-height: 1.5;
-    }
-  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 
-  @media (max-width: 320px) {
-    font-size: 12px;
-    letter-spacing: -0.02em;
-  }
+  .note { font-size: 13px; color: var(--muted); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 `;
 
-const StyledResumeButton = styled(motion.a)`
+export const Button = styled.a`
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  margin-top: clamp(25px, 4vh, 40px);
-  padding: clamp(10px, 2vh, 16px) clamp(18px, 3vw, 24px);
-  border: 2px solid var(--green);
-  border-radius: 4px;
-  color: var(--green);
-  font-family: var(--font-heading);
-  font-size: clamp(13px, 2vw, 15px);
-  text-decoration: none;
-  gap: clamp(8px, 2vw, 12px);
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: ${p => (p.$primary ? 700 : 500)};
+  border: 1px solid var(--text);
+  background: ${p => (p.$primary ? 'var(--text)' : 'transparent')};
+  color: ${p => (p.$primary ? 'var(--bg)' : 'var(--text)')};
   cursor: pointer;
-  white-space: nowrap;
-  min-height: 44px;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      120deg, 
-      transparent, 
-      rgba(100, 255, 218, 0.1), 
-      transparent
-    );
-    transition: all 0.3s;
-  }
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
 
   &:hover {
-    background-color: var(--green-tint);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(100, 255, 218, 0.2);
-
-    &::before {
-      left: 100%;
-    }
-
-    svg {
-      transform: translateY(-2px);
-    }
-  }
-
-  &:active {
-    transform: translateY(-1px);
-  }
-
-  svg {
-    transition: transform 0.3s ease;
-    width: clamp(16px, 2.5vw, 20px);
-    height: clamp(16px, 2.5vw, 20px);
-  }
-
-  @media (max-width: 480px) {
-    padding: 12px 16px;
-    font-size: 13px;
-    margin-top: clamp(15px, 2.5vh, 25px);
-    min-height: 40px;
-  }
-
-  @media (max-width: 360px) {
-    padding: 10px 14px;
-    font-size: 12px;
-    min-height: 38px;
+    color: ${p => (p.$primary ? 'var(--bg)' : 'var(--yellow)')};
+    background: ${p => (p.$primary ? 'var(--yellow)' : 'transparent')};
+    border-color: ${p => (p.$primary ? 'var(--yellow)' : 'var(--yellow)')};
+    transform: translateY(-2px);
   }
 `;
 
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
+const Figure = styled(motion.figure)`
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1;
+  margin: 28px 44px 44px 0;
+
+  figcaption, .dim {
+    position: absolute;
+    top: -26px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  figcaption { left: 0; }
+  .dim { right: 0; }
+
+  .block {
+    position: absolute;
+    inset: 0;
+    background: var(--red);
+  }
+
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--text);
+  }
+`;
+
+const useTypewriter = (start) => {
+  const reduce = useReducedMotion();
+  const [text, setText] = useState('');
+  const [index, setIndex] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    if (!start) return undefined;
+    const word = ROLES[index % ROLES.length];
+    if (reduce) {
+      setText(word);
+      const t = setTimeout(() => setIndex(i => i + 1), 2600);
+      return () => clearTimeout(t);
+    }
+    let delay = deleting ? 60 : 110;
+    if (!deleting && text === word) delay = 1800;
+    if (deleting && text === '') delay = 300;
+    const t = setTimeout(() => {
+      if (!deleting && text === word) setDeleting(true);
+      else if (deleting && text === '') { setDeleting(false); setIndex(i => i + 1); }
+      else setText(word.slice(0, text.length + (deleting ? -1 : 1)));
+    }, delay);
+    return () => clearTimeout(t);
+  }, [start, text, index, deleting, reduce]);
+
+  return text;
 };
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
+const stagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
+};
+const rise = {
+  hidden: { opacity: 0, y: 32 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const Hero = ({ startTyping = true, id }) => {
+const Hero = ({ startTyping = true }) => {
+  const role = useTypewriter(startTyping);
+  const { scrollY } = useScroll();
+  // The red block slides further out from behind the photo as the visitor scrolls away.
+  const offset = useTransform(scrollY, [0, 600], [24, 40]);
+  const photoY = useTransform(scrollY, [0, 600], [0, -40]);
+
   return (
-    <StyledHeroSection id={id}>
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
+    <Section id="home">
+      <Copy variants={stagger} initial="hidden" animate={startTyping ? 'show' : 'hidden'}>
+        <motion.p className="hello" variants={rise}>Hi, my name is</motion.p>
+        <motion.h1 variants={rise}>Edbert<span>.</span></motion.h1>
+        <motion.p className="role" variants={rise} aria-live="polite">
+          I&apos;m a <strong>{role}</strong><span className="cursor" aria-hidden="true" />
+        </motion.p>
+        <motion.div className="actions" variants={rise}>
+          <Button $primary href="#projects">./view-projects</Button>
+          <Button href={RESUME_URL} download>Download Resume <FiDownload aria-hidden="true" /></Button>
+        </motion.div>
+      </Copy>
+
+      <Figure
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={startTyping ? { opacity: 1, scale: 1 } : {}}
+        transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
-        <StyledGreeting variants={item}>
-          <BytesToText text="Hi, my name is" delay={0} speed={15} />
-        </StyledGreeting>
-        <StyledName variants={item}>
-          Edbert.
-        </StyledName>
-        <StyledSubtitle variants={item}>
-          I'm a <TypewriterText startWrapper={startTyping} />
-        </StyledSubtitle>
-
-        {/* Removed long description for minimal look */}
-
-        <StyledResumeButton
-          href="/Ocampo Edbert Resume.pdf"
-          download
-          variants={item}
-        >
-          <FiDownload />
-          Download Resume
-        </StyledResumeButton>
-      </motion.div>
-    </StyledHeroSection>
+        <figcaption>fig.01 — portrait.jpg</figcaption>
+        <motion.div
+          className="block"
+          aria-hidden="true"
+          initial={{ x: 0, y: 0 }}
+          style={{ x: offset, y: offset }}
+        />
+        <motion.img
+          src="/edbert.jpg"
+          alt="Portrait of Edbert Ocampo in a barong, sitting outdoors"
+          width="460"
+          height="460"
+          style={{ y: photoY }}
+        />
+        <span className="dim" aria-hidden="true">460 × 460</span>
+      </Figure>
+    </Section>
   );
+};
+
+Hero.propTypes = {
+  startTyping: PropTypes.bool,
 };
 
 export default Hero;

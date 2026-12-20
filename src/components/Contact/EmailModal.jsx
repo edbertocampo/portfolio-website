@@ -10,7 +10,7 @@ const ModalOverlay = styled(motion.div)`
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(2, 12, 27, 0.85);
+  background: rgba(5, 6, 8, 0.85);
   backdrop-filter: blur(8px);
   z-index: 1000;
   display: flex;
@@ -23,21 +23,21 @@ const ModalContent = styled(motion.div)`
   background: var(--navy);
   width: 100%;
   max-width: 600px;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 180, 193, 0.2);
-  box-shadow: 0 20px 50px rgba(2, 12, 27, 0.7);
+  border-radius: 0;
+  border: 1px solid rgba(154, 160, 166, 0.2);
+  box-shadow: 0 20px 50px rgba(5, 6, 8, 0.7);
   overflow: hidden;
   display: flex;
   flex-direction: column;
 `;
 
 const ModalHeader = styled.div`
-  background: rgba(33, 52, 72, 0.9);
+  background: rgba(20, 23, 28, 0.9);
   padding: 12px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(148, 180, 193, 0.1);
+  border-bottom: 1px solid rgba(154, 160, 166, 0.1);
 
   h3 {
     margin: 0;
@@ -60,7 +60,7 @@ const ModalHeader = styled.div`
     transition: all 0.2s ease;
 
     &:hover {
-      background: rgba(148, 180, 193, 0.1);
+      background: rgba(154, 160, 166, 0.1);
       color: var(--green);
     }
   }
@@ -68,7 +68,7 @@ const ModalHeader = styled.div`
 
 const FormField = styled.div`
   padding: 12px 20px;
-  border-bottom: 1px solid rgba(148, 180, 193, 0.1);
+  border-bottom: 1px solid rgba(154, 160, 166, 0.1);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -90,18 +90,18 @@ const FormField = styled.div`
     outline: none;
 
     &::placeholder {
-      color: rgba(148, 180, 193, 0.3);
+      color: rgba(154, 160, 166, 0.3);
     }
   }
 `;
 
 const EmailChip = styled(motion.div)`
-  background: rgba(100, 255, 218, 0.1);
+  background: rgba(245, 194, 66, 0.1);
   color: var(--green);
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: 0;
   font-size: 13px;
-  border: 1px solid rgba(100, 255, 218, 0.2);
+  border: 1px solid rgba(245, 194, 66, 0.2);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -109,8 +109,8 @@ const EmailChip = styled(motion.div)`
   transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(100, 255, 218, 0.15);
-    border-color: rgba(100, 255, 218, 0.3);
+    background: rgba(245, 194, 66, 0.15);
+    border-color: rgba(245, 194, 66, 0.3);
   }
 `;
 
@@ -131,7 +131,7 @@ const MessageBody = styled.div`
     outline: none;
 
     &::placeholder {
-      color: rgba(148, 180, 193, 0.3);
+      color: rgba(154, 160, 166, 0.3);
     }
   }
 `;
@@ -141,7 +141,7 @@ const ModalFooter = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(33, 52, 72, 0.4);
+  background: rgba(20, 23, 28, 0.4);
 
   .actions-left {
     display: flex;
@@ -161,7 +161,7 @@ const SendButton = styled.button`
   color: var(--navy);
   border: none;
   padding: 10px 24px;
-  border-radius: 6px;
+  border-radius: 0;
   font-weight: 700;
   font-size: 14px;
   font-family: var(--font-heading);
@@ -172,9 +172,9 @@ const SendButton = styled.button`
   transition: all 0.3s ease;
 
   &:hover {
-    background: rgba(100, 255, 218, 0.9);
+    background: rgba(245, 194, 66, 0.9);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(100, 255, 218, 0.2);
+    box-shadow: 0 5px 15px rgba(245, 194, 66, 0.2);
   }
 
   &:disabled {
@@ -197,7 +197,7 @@ const IconButton = styled.button`
   transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(148, 180, 193, 0.1);
+    background: rgba(154, 160, 166, 0.1);
     color: var(--green);
   }
 `;
@@ -398,7 +398,7 @@ const EmailModal = ({ isOpen, onClose, defaultTo }) => {
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-                    style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'rgba(100, 255, 218, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px', border: '2px solid var(--green)' }}
+                    style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'rgba(245, 194, 66, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px', border: '2px solid var(--green)' }}
                   >
                     <FiSend size={40} color="var(--green)" />
                   </motion.div>

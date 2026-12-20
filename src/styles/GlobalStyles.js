@@ -1,30 +1,45 @@
 import { createGlobalStyle } from 'styled-components';
-import '@fontsource/inter';
-import '@fontsource/roboto-mono';
+import '@fontsource-variable/jost';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
 
 const GlobalStyles = createGlobalStyle`
   :root {
-    --navy: #213448;
-    --light-navy: #547792;
-    --lightest-navy: #547792;
-    --slate: #94B4C1;
-    --light-slate: #bfd1db;
-    --lightest-slate: #EAE0CF;
-    --white: #EAE0CF;
-    --green: #EAE0CF;
-    --green-tint: rgba(234, 224, 207, 0.1);
-    
-    /* Layout */
-    --section-max-width: 1000px;
-    --section-padding-x: clamp(20px, 5vw, 50px);
+    /* Bauhaus Terminal palette */
+    --bg: #0D0F12;
+    --surface: #14171C;
+    --line: #2A2F38;
+    --text: #E8E6E1;
+    --text-2: #C5C8CC;
+    --muted: #9AA0A6;
+    --red: #E5483A;
+    --blue: #3B6FE0;
+    --blue-text: #7FA6F5;
+    --yellow: #F5C242;
+    --ok: #6FCF8E;
 
-    /* Typography */
-    --font-heading: 'Lexend', sans-serif;
-    --font-body: 'Figtree', sans-serif;
-    --font-mono: 'Roboto Mono', monospace;
+    /* Legacy names, mapped onto the new palette */
+    --navy: var(--bg);
+    --light-navy: var(--line);
+    --lightest-navy: var(--line);
+    --slate: var(--text-2);
+    --light-slate: var(--text-2);
+    --lightest-slate: var(--text);
+    --white: var(--text);
+    --green: var(--yellow);
+    --green-tint: rgba(245, 194, 66, 0.1);
+
+    --section-max-width: 1200px;
+    --section-padding-x: clamp(20px, 5vw, 40px);
+    --nav-height: 72px;
+
+    --font-heading: 'Jost Variable', 'Jost', sans-serif;
+    --font-body: 'JetBrains Mono', ui-monospace, monospace;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   }
 
-  * {
+  *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -32,91 +47,58 @@ const GlobalStyles = createGlobalStyle`
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
     overflow-x: hidden;
     width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 
   body {
-    margin: 0;
     width: 100%;
-    min-height: 100%;
+    min-height: 100vh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
-    background-color: var(--navy);
-    color: var(--slate);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(#171A20 1px, transparent 1px),
+      linear-gradient(90deg, #171A20 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--text-2);
     font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.3;
-
-    section {
-      margin: 0 auto;
-      padding: 100px 0;
-      max-width: 10000px;
-
-      @media (max-width: 768px) {
-        padding: 80px 0;
-      }
-
-      @media (max-width: 480px) {
-        padding: 60px 0;
-      }
-    }
+    font-size: 15px;
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    color: var(--lightest-slate);
+    color: var(--text);
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.1;
   }
 
-  p {
-    line-height: 1.5;
-  }
-
   a {
+    color: var(--text);
     text-decoration: none;
-    color: var(--green);
-    transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transition: color 0.2s ease;
 
-    &:hover,
-    &:focus {
-      color: var(--green);
-    }
+    &:hover { color: var(--yellow); }
   }
 
-  .section-heading {
-    display: flex;
-    align-items: center;
-    position: relative;
-    margin: 10px 0 40px;
-    width: 100%;
-    font-size: clamp(26px, 5vw, 32px);
-    white-space: nowrap;
+  :focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+  }
 
-    &::after {
-      content: '';
-      display: block;
-      position: relative;
-      width: 300px;
-      max-width: 100%; 
-      height: 1px;
-      margin-left: 20px;
-      background-color: var(--lightest-navy);
-      flex-shrink: 1; 
+  input, textarea, select, button {
+    font: inherit;
+  }
 
-      @media (max-width: 768px) {
-        width: 100%; 
-        max-width: 200px;
-      }
-
-      @media (max-width: 480px) {
-        margin-left: 10px;
-        width: 100%; 
-        max-width: 100px; 
-        flex: 1; 
-      }
-    }
+  ::selection {
+    background: var(--yellow);
+    color: var(--bg);
   }
 `;
 
