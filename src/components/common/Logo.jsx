@@ -33,7 +33,7 @@ const Logo = ({ height = 28, animate = false, title = 'eo.' }) => {
 };
 
 Logo.propTypes = {
-  height: PropTypes.number,
+  height: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
   animate: PropTypes.bool,
   title: PropTypes.string,
 };

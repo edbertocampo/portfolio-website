@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiX, FiSend, FiTrash2 } from 'react-icons/fi';
@@ -6,200 +7,198 @@ import emailjs from '@emailjs/browser';
 
 const ModalOverlay = styled(motion.div)`
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background: rgba(5, 6, 8, 0.85);
   backdrop-filter: blur(8px);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: var(--space-4);
 `;
 
 const ModalContent = styled(motion.div)`
-  background: var(--navy);
+  background: var(--bg);
   width: 100%;
   max-width: 600px;
-  border-radius: 0;
-  border: 1px solid rgba(154, 160, 166, 0.2);
-  box-shadow: 0 20px 50px rgba(5, 6, 8, 0.7);
-  overflow: hidden;
+  max-height: calc(100dvh - 2 * var(--space-4));
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 48px rgba(5, 6, 8, 0.7);
   display: flex;
   flex-direction: column;
 `;
 
 const ModalHeader = styled.div`
-  background: rgba(20, 23, 28, 0.9);
-  padding: 12px 20px;
+  background: var(--surface);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(154, 160, 166, 0.1);
+  border-bottom: 1px solid var(--line);
 
-  h3 {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--lightest-slate);
-    font-family: var(--font-heading);
-  }
-
-  button {
-    background: none;
-    border: none;
-    color: var(--slate);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 5px;
-    border-radius: 4px;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background: rgba(154, 160, 166, 0.1);
-      color: var(--green);
-    }
-  }
-`;
-
-const FormField = styled.div`
-  padding: 12px 20px;
-  border-bottom: 1px solid rgba(154, 160, 166, 0.1);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 52px;
-
-  label {
-    color: var(--slate);
-    font-size: 14px;
-    min-width: 50px;
-    font-family: var(--font-heading);
-  }
-
-  input {
-    background: none;
-    border: none;
-    color: var(--lightest-slate);
-    width: 100%;
-    font-size: 14px;
-    outline: none;
-
-    &::placeholder {
-      color: rgba(154, 160, 166, 0.3);
-    }
-  }
-`;
-
-const EmailChip = styled(motion.div)`
-  background: rgba(245, 194, 66, 0.1);
-  color: var(--green);
-  padding: 4px 12px;
-  border-radius: 0;
-  font-size: 13px;
-  border: 1px solid rgba(245, 194, 66, 0.2);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-
-  &:hover {
-    background: rgba(245, 194, 66, 0.15);
-    border-color: rgba(245, 194, 66, 0.3);
-  }
-`;
-
-const MessageBody = styled.div`
-  padding: 20px;
-  flex-grow: 1;
-  min-height: 250px;
-
-  textarea {
-    background: none;
-    border: none;
-    color: var(--lightest-slate);
-    width: 100%;
-    height: 100%;
-    resize: none;
-    font-size: 15px;
-    line-height: 1.6;
-    outline: none;
-
-    &::placeholder {
-      color: rgba(154, 160, 166, 0.3);
-    }
-  }
-`;
-
-const ModalFooter = styled.div`
-  padding: 15px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(20, 23, 28, 0.4);
-
-  .actions-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-  }
-
-  .actions-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-`;
-
-const SendButton = styled.button`
-  background: var(--green);
-  color: var(--navy);
-  border: none;
-  padding: 10px 24px;
-  border-radius: 0;
-  font-weight: 700;
-  font-size: 14px;
-  font-family: var(--font-heading);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background: rgba(245, 194, 66, 0.9);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(245, 194, 66, 0.2);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
+  h2 {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    color: var(--text);
   }
 `;
 
 const IconButton = styled.button`
+  width: var(--tap);
+  height: var(--tap);
+  flex: none;
   background: none;
   border: none;
-  color: var(--slate);
+  border-radius: var(--radius-md);
+  color: var(--text-2);
   cursor: pointer;
-  padding: 8px;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 
   &:hover {
-    background: rgba(154, 160, 166, 0.1);
-    color: var(--green);
+    background: rgba(154, 160, 166, 0.12);
+    color: var(--yellow);
   }
+`;
+
+const FormField = styled.div`
+  padding: var(--space-2) var(--space-5);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+
+  label, .label {
+    flex: none;
+    width: 64px;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--tap);
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: var(--fs-base); /* 16px+ prevents iOS zoom on focus */
+    outline: none;
+
+    &::placeholder { color: var(--muted); opacity: 0.7; }
+  }
+
+  &:focus-within { box-shadow: inset 2px 0 0 var(--yellow); }
+`;
+
+const EmailChip = styled(motion.button)`
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  padding: var(--space-1) var(--space-3);
+  background: rgba(245, 194, 66, 0.1);
+  color: var(--yellow);
+  border: 1px solid rgba(245, 194, 66, 0.25);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: ${p => (p.$static ? 'default' : 'pointer')};
+  transition: background 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    background: rgba(245, 194, 66, ${p => (p.$static ? 0.1 : 0.16)});
+  }
+`;
+
+const MessageBody = styled.div`
+  padding: var(--space-4) var(--space-5);
+  flex-grow: 1;
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: clamp(160px, 30vh, 260px);
+    background: none;
+    border: none;
+    color: var(--text);
+    resize: vertical;
+    font-size: var(--fs-base);
+    line-height: var(--lh-body);
+    outline: none;
+
+    &::placeholder { color: var(--muted); opacity: 0.7; }
+  }
+
+  .error {
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: rgba(229, 72, 58, 0.12);
+    color: #FF8A7E;
+    font-size: var(--fs-sm);
+  }
+`;
+
+const ModalFooter = styled.div`
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+`;
+
+const SendButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  padding: 0 var(--space-5);
+  background: var(--yellow);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+
+  &:hover { background: #F7CF66; transform: translateY(-1px); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+`;
+
+const Success = styled(motion.div)`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+
+  .icon {
+    width: 72px;
+    height: 72px;
+    margin-bottom: var(--space-2);
+    border-radius: 50%;
+    border: 2px solid var(--yellow);
+    background: rgba(245, 194, 66, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--yellow);
+  }
+
+  h2 { font-size: var(--fs-xl); }
+  p { color: var(--text-2); font-size: var(--fs-base); max-width: 40ch; }
 `;
 
 const EmailModal = ({ isOpen, onClose, defaultTo }) => {
@@ -223,6 +222,19 @@ const EmailModal = ({ isOpen, onClose, defaultTo }) => {
       setIsFromEditing(true);
     }
   }, [isOpen]);
+
+  // Close on Escape, and stop the page behind the dialog from scrolling
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [isOpen, onClose]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -298,7 +310,10 @@ const EmailModal = ({ isOpen, onClose, defaultTo }) => {
             exit={{ y: 50, opacity: 0, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             onClick={(e) => e.stopPropagation()}
-            style={{ minHeight: isSent ? '300px' : 'auto', justifyContent: isSent ? 'center' : 'stretch' }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={isSent ? undefined : 'email-modal-title'}
+            aria-label={isSent ? 'Message sent' : undefined}
           >
             <AnimatePresence mode="wait">
               {!isSent ? (
@@ -309,16 +324,18 @@ const EmailModal = ({ isOpen, onClose, defaultTo }) => {
                   exit={{ opacity: 0 }}
                 >
                   <ModalHeader>
-                    <h3>New Message</h3>
-                    <button onClick={onClose}><FiX size={18} /></button>
+                    <h2 id="email-modal-title">New Message</h2>
+                    <IconButton type="button" onClick={onClose} aria-label="Close"><FiX size={20} /></IconButton>
                   </ModalHeader>
 
                   <form onSubmit={handleSubmit}>
                     <FormField>
-                      <label>From</label>
+                      <label htmlFor="email-from">From</label>
                       {isFromEditing ? (
                         <input
+                          id="email-from"
                           type="email"
+                          autoComplete="email"
                           name="from"
                           placeholder="Your email address"
                           required
@@ -329,9 +346,11 @@ const EmailModal = ({ isOpen, onClose, defaultTo }) => {
                         />
                       ) : (
                         <EmailChip
+                          type="button"
                           initial={{ scale: 0.9, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
                           onClick={() => setIsFromEditing(true)}
+                          aria-label={`From ${formData.from}, click to edit`}
                         >
                           {formData.from}
                         </EmailChip>
@@ -339,15 +358,16 @@ const EmailModal = ({ isOpen, onClose, defaultTo }) => {
                     </FormField>
 
                     <FormField>
-                      <label>To</label>
-                      <EmailChip>
+                      <span className="label">To</span>
+                      <EmailChip as="span" $static>
                         {defaultTo}
                       </EmailChip>
                     </FormField>
 
                     <FormField>
-                      <label>Subject</label>
+                      <label htmlFor="email-subject">Subject</label>
                       <input
+                        id="email-subject"
                         type="text"
                         name="subject"
                         placeholder="What's this about?"
@@ -360,51 +380,48 @@ const EmailModal = ({ isOpen, onClose, defaultTo }) => {
                     <MessageBody>
                       <textarea
                         name="message"
+                        aria-label="Message"
                         placeholder="Write your message here..."
                         required
                         value={formData.message}
                         onChange={handleChange}
                       />
                       {error && (
-                        <div style={{ marginTop: '10px', color: '#ff4d4d', fontSize: '12px', textAlign: 'center' }}>
+                        <div className="error" role="alert">
                           {error}
                         </div>
                       )}
                     </MessageBody>
 
                     <ModalFooter>
-                      <div className="actions-left">
-                        <SendButton type="submit" disabled={isSending}>
-                          {isSending ? 'Sending...' : 'Send'} <FiSend size={16} />
-                        </SendButton>
-                      </div>
-                      <div className="actions-right" style={{ position: 'relative' }}>
-                        <IconButton type="button" onClick={() => setFormData({ from: '', subject: '', message: '' })}>
-                          <FiTrash2 size={18} />
-                        </IconButton>
-                      </div>
+                      <SendButton type="submit" disabled={isSending}>
+                        {isSending ? 'Sending...' : 'Send'} <FiSend size={16} aria-hidden="true" />
+                      </SendButton>
+                      <IconButton type="button" onClick={() => setFormData({ from: '', subject: '', message: '' })} aria-label="Clear message">
+                        <FiTrash2 size={18} />
+                      </IconButton>
                     </ModalFooter>
                   </form>
                 </motion.div>
               ) : (
-                <motion.div
+                <Success
                   key="success"
-                  initial={{ opacity: 0, scale: 0.8 }}
+                  initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ type: 'spring', damping: 15 }}
-                  style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px', textAlign: 'center' }}
+                  role="status"
                 >
                   <motion.div
+                    className="icon"
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-                    style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'rgba(245, 194, 66, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px', border: '2px solid var(--green)' }}
                   >
-                    <FiSend size={40} color="var(--green)" />
+                    <FiSend size={32} aria-hidden="true" />
                   </motion.div>
-                  <h2 style={{ color: 'var(--lightest-slate)', marginBottom: '10px' }}>Message Sent!</h2>
-                  <p style={{ color: 'var(--slate)' }}>Thanks for reaching out. I've received your message and sent a confirmation to your email.</p>
-                </motion.div>
+                  <h2>Message Sent!</h2>
+                  <p>Thanks for reaching out. I&apos;ve received your message and sent a confirmation to your email.</p>
+                </Success>
               )}
             </AnimatePresence>
           </ModalContent>
@@ -412,6 +429,12 @@ const EmailModal = ({ isOpen, onClose, defaultTo }) => {
       )}
     </AnimatePresence>
   );
+};
+
+EmailModal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  defaultTo: PropTypes.string.isRequired,
 };
 
 export default EmailModal;

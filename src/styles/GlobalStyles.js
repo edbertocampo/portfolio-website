@@ -30,9 +30,50 @@ const GlobalStyles = createGlobalStyle`
     --green: var(--yellow);
     --green-tint: rgba(245, 194, 66, 0.1);
 
+    /* Layout */
     --section-max-width: 1200px;
-    --section-padding-x: clamp(20px, 5vw, 40px);
-    --nav-height: 72px;
+    --gutter: clamp(20px, 5vw, 40px);
+    --section-padding-x: var(--gutter);
+    --section-y: clamp(64px, 10vw, 128px);
+    --nav-height: 64px;
+    --measure: 65ch;            /* comfortable line length for body copy */
+    --tap: 44px;                /* minimum touch target (WCAG 2.5.5 / Apple HIG) */
+
+    /* Spacing: 4px base, 8pt grid */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+    --pad-card: clamp(20px, 3vw, 24px);
+    --pad-panel: clamp(24px, 5vw, 56px);
+
+    /* Type scale (~1.25 ratio, fluid at the large end) */
+    --fs-xs: 13px;
+    --fs-sm: 14px;
+    --fs-base: 16px;
+    --fs-md: 18px;
+    --fs-lg: clamp(20px, 1.2vw + 15px, 24px);
+    --fs-xl: clamp(22px, 2vw + 14px, 32px);
+    --fs-2xl: clamp(28px, 3.2vw + 16px, 48px);
+    --fs-3xl: clamp(40px, 5vw + 20px, 72px);
+    --fs-display: clamp(64px, 11vw + 20px, 144px);
+    --lh-tight: 1.05;
+    --lh-snug: 1.3;
+    --lh-body: 1.65;
+
+    /* Corners */
+    --radius-sm: 4px;   /* tags, chips, small markers */
+    --radius-md: 8px;   /* buttons, inputs, icon buttons */
+    --radius-lg: 12px;  /* cards, panels, code blocks, photo, dialogs */
+
+    @media (min-width: 768px) {
+      --nav-height: 72px;
+    }
 
     --font-heading: 'Jost Variable', 'Jost', sans-serif;
     --font-body: 'JetBrains Mono', ui-monospace, monospace;
@@ -68,16 +109,21 @@ const GlobalStyles = createGlobalStyle`
     background-size: 40px 40px;
     color: var(--text-2);
     font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: var(--fs-base);
+    line-height: var(--lh-body);
   }
 
   h1, h2, h3, h4, h5, h6 {
     color: var(--text);
     font-family: var(--font-heading);
     font-weight: 700;
-    line-height: 1.1;
+    line-height: var(--lh-tight);
+    text-wrap: balance;
   }
+
+  p { text-wrap: pretty; }
+
+  img, svg { max-width: 100%; }
 
   a {
     color: var(--text);
@@ -90,6 +136,7 @@ const GlobalStyles = createGlobalStyle`
   :focus-visible {
     outline: 2px solid var(--yellow);
     outline-offset: 3px;
+    border-radius: var(--radius-sm);
   }
 
   input, textarea, select, button {

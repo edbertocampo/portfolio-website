@@ -6,30 +6,31 @@ const Wrap = styled.div`
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 8px 24px;
-  margin-bottom: clamp(32px, 5vw, 48px);
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: clamp(var(--space-6), 5vw, var(--space-7));
 
   .num {
     font-family: var(--font-heading);
     font-weight: 800;
-    font-size: clamp(48px, 7vw, 72px);
+    font-size: var(--fs-3xl);
     line-height: 1;
     color: ${p => p.$color};
   }
 
   h2 {
     font-family: var(--font-mono);
-    font-size: 18px;
+    font-size: var(--fs-md);
     font-weight: 700;
+    line-height: var(--lh-snug);
   }
 
   p {
-    font-size: 14px;
+    font-size: var(--fs-sm);
     color: var(--muted);
   }
 
   .rule {
-    flex: 1 1 80px;
+    flex: 1 1 var(--space-8);
     height: 1px;
     background: var(--line);
     transform-origin: left;

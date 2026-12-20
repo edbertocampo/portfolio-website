@@ -8,29 +8,29 @@ const ROLES = ['Lecturer.', 'Web Developer.', 'VA Freelancer.'];
 export const RESUME_URL = '/Ocampo Edbert Resume.pdf';
 
 const Section = styled.section`
-  min-height: 100vh;
+  min-height: 100svh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
-  gap: clamp(40px, 6vw, 80px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: var(--space-8);
   align-items: center;
-  padding: calc(var(--nav-height) + 48px) 0 80px;
+  padding: calc(var(--nav-height) + var(--space-7)) 0 var(--space-8);
 
-  @media (max-width: 900px) {
+  @media (max-width: 1023px) {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
     min-height: auto;
-    padding-top: calc(var(--nav-height) + 40px);
   }
 `;
 
 const Copy = styled(motion.div)`
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-5);
 
-  .hello { color: var(--yellow); font-size: 16px; }
+  .hello { color: var(--yellow); font-size: var(--fs-md); }
 
   h1 {
-    font-size: clamp(80px, 14vw, 144px);
+    font-size: var(--fs-display);
     font-weight: 800;
     line-height: 0.9;
     letter-spacing: -0.04em;
@@ -40,8 +40,8 @@ const Copy = styled(motion.div)`
   .role {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: clamp(30px, 4.5vw, 48px);
-    line-height: 1.1;
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-tight);
     color: var(--muted);
     min-height: 1.1em;
     strong { color: var(--text); font-weight: 700; }
@@ -51,8 +51,9 @@ const Copy = styled(motion.div)`
     display: inline-block;
     width: 0.45em;
     height: 0.9em;
-    margin-left: 4px;
+    margin-left: var(--space-1);
     vertical-align: -0.08em;
+    border-radius: 2px;
     background: var(--yellow);
     animation: blink 1s steps(1) infinite;
   }
@@ -60,45 +61,60 @@ const Copy = styled(motion.div)`
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 
-  .note { font-size: 13px; color: var(--muted); }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
 
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    @media (max-width: 479px) {
+      flex-direction: column;
+      & > * { width: 100%; justify-content: center; }
+    }
+  }
 `;
 
 export const Button = styled.a`
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 24px;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-5);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   font-weight: ${p => (p.$primary ? 700 : 500)};
-  border: 1px solid var(--text);
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid ${p => (p.$primary ? 'var(--text)' : 'var(--line)')};
+  border-radius: var(--radius-md);
   background: ${p => (p.$primary ? 'var(--text)' : 'transparent')};
   color: ${p => (p.$primary ? 'var(--bg)' : 'var(--text)')};
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+  svg { width: 16px; height: 16px; flex: none; }
 
   &:hover {
     color: ${p => (p.$primary ? 'var(--bg)' : 'var(--yellow)')};
     background: ${p => (p.$primary ? 'var(--yellow)' : 'transparent')};
-    border-color: ${p => (p.$primary ? 'var(--yellow)' : 'var(--yellow)')};
+    border-color: var(--yellow);
     transform: translateY(-2px);
   }
 `;
 
 const Figure = styled(motion.figure)`
   position: relative;
-  width: 100%;
-  max-width: 460px;
+  width: calc(100% - var(--space-6));
+  max-width: 440px;
   aspect-ratio: 1;
-  margin: 28px 44px 44px 0;
+  margin: var(--space-6) var(--space-6) var(--space-6) 0;
 
   figcaption, .dim {
     position: absolute;
-    top: -26px;
-    font-size: 12px;
+    top: calc(-1 * var(--space-6));
+    font-size: var(--fs-xs);
+    line-height: 1.6;
     color: var(--muted);
   }
   figcaption { left: 0; }
@@ -107,6 +123,7 @@ const Figure = styled(motion.figure)`
   .block {
     position: absolute;
     inset: 0;
+    border-radius: var(--radius-lg);
     background: var(--red);
   }
 
@@ -116,7 +133,8 @@ const Figure = styled(motion.figure)`
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border: 1px solid var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
   }
 `;
 
@@ -161,7 +179,7 @@ const Hero = ({ startTyping = true }) => {
   const role = useTypewriter(startTyping);
   const { scrollY } = useScroll();
   // The red block slides further out from behind the photo as the visitor scrolls away.
-  const offset = useTransform(scrollY, [0, 600], [24, 40]);
+  const offset = useTransform(scrollY, [0, 600], [16, 32]);
   const photoY = useTransform(scrollY, [0, 600], [0, -40]);
 
   return (
@@ -193,11 +211,11 @@ const Hero = ({ startTyping = true }) => {
         <motion.img
           src="/edbert.jpg"
           alt="Portrait of Edbert Ocampo in a barong, sitting outdoors"
-          width="460"
-          height="460"
+          width="440"
+          height="440"
           style={{ y: photoY }}
         />
-        <span className="dim" aria-hidden="true">460 × 460</span>
+        <span className="dim" aria-hidden="true">440 × 440</span>
       </Figure>
     </Section>
   );

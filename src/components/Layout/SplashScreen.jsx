@@ -26,19 +26,22 @@ const Curtain = styled(motion.div)`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 40px;
+  gap: var(--space-7);
+  padding: var(--gutter);
   pointer-events: auto;
+
+  .mark { height: clamp(64px, 12vw, 96px); }
 `;
 
 const Terminal = styled(motion.div)`
-  width: min(320px, 80vw);
+  width: min(320px, 100%);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-xs);
   color: var(--muted);
 
-  .line { display: flex; justify-content: space-between; margin-bottom: 10px; }
+  .line { display: flex; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
   .prompt { color: var(--yellow); }
-  .bar { height: 2px; background: var(--line); overflow: hidden; }
+  .bar { height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
   .fill { height: 100%; background: var(--text); transform-origin: left; }
 `;
 
@@ -73,7 +76,7 @@ const SplashScreen = ({ finishLoading }) => {
       <Panel $color="var(--blue)" variants={sweep(2)} />
       <Panel $color="var(--red)" variants={sweep(1)} />
       <Curtain variants={sweep(0)}>
-        <Logo height={96} animate={!reduce} />
+        <div className="mark"><Logo height="100%" animate={!reduce} /></div>
         <Terminal
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

@@ -16,62 +16,78 @@ const skills = [
 ];
 
 const Section = styled.section`
-  padding: clamp(80px, 12vw, 140px) 0;
+  padding: var(--section-y) 0;
 `;
 
 const Grid = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 64px);
+  gap: var(--space-8);
   align-items: start;
 
-  @media (max-width: 900px) { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 1023px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
 `;
 
 const Text = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-5);
+  max-width: var(--measure);
 
   .lead {
     font-family: var(--font-heading);
     font-weight: 500;
-    font-size: clamp(24px, 3vw, 32px);
-    line-height: 1.3;
+    font-size: var(--fs-xl);
+    line-height: var(--lh-snug);
     color: var(--text);
   }
 
-  p:not(.lead) { font-size: 15px; line-height: 1.8; color: var(--text-2); }
+  p:not(.lead) {
+    font-size: var(--fs-base);
+    line-height: var(--lh-body);
+    color: var(--text-2);
+  }
+`;
+
+const Stack = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
 `;
 
 const Code = styled.div`
   background: var(--surface);
   border: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  line-height: 1.85;
 
   .tab {
     display: flex;
     justify-content: space-between;
-    padding: 10px 20px;
+    padding: var(--space-3) var(--space-5);
     border-bottom: 1px solid var(--line);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     color: var(--muted);
   }
 
   pre {
     margin: 0;
-    padding: 20px 24px;
+    padding: var(--space-5);
     font-family: inherit;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
     color: var(--text-2);
   }
 
   .k { color: var(--muted); }
   .s { color: var(--yellow); }
   .a { color: var(--blue-text); }
-
-  & + & { margin-top: 20px; }
 `;
 
 const Word = ({ children, progress, range }) => {
@@ -116,7 +132,7 @@ const About = () => (
         </Reveal>
       </Text>
 
-      <div>
+      <Stack>
         <Reveal>
           <Code>
             <div className="tab"><span>edbert.js</span><span>JS</span></div>
@@ -147,7 +163,7 @@ const About = () => (
             </pre>
           </Code>
         </Reveal>
-      </div>
+      </Stack>
     </Grid>
   </Section>
 );
