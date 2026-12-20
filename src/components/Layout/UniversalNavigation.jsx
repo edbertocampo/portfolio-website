@@ -29,19 +29,23 @@ const Inner = styled.div`
 const LogoButton = styled.a`
   display: flex;
   align-items: center;
-  padding: 8px 0;
+  min-height: var(--tap);
+  padding: 0 var(--space-1);
+  margin-left: calc(-1 * var(--space-1));
 `;
 
 const Links = styled.nav`
   display: flex;
-  gap: clamp(20px, 3vw, 36px);
-  font-size: 14px;
+  gap: clamp(var(--space-4), 2.5vw, var(--space-6));
+  font-size: var(--fs-sm);
 
-  @media (max-width: 768px) { display: none; }
+  @media (max-width: 767px) { display: none; }
 
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
     color: var(--text-2);
-    padding: 8px 0;
     position: relative;
 
     .n { color: var(--muted); }
@@ -51,8 +55,9 @@ const Links = styled.nav`
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 2px;
+      bottom: 8px;
       height: 2px;
+      border-radius: 2px;
       background: var(--yellow);
       transform: scaleX(0);
       transform-origin: left;
@@ -78,15 +83,16 @@ const MenuButton = styled.button`
   display: none;
   background: none;
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   color: var(--text);
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 1001;
 
-  @media (max-width: 768px) { display: flex; }
+  @media (max-width: 767px) { display: flex; }
   svg { width: 22px; height: 22px; }
 `;
 
@@ -97,20 +103,21 @@ const Overlay = styled(motion.nav)`
   z-index: 998;
   display: flex;
   flex-direction: column;
-  padding: 40px var(--section-padding-x);
-  gap: 8px;
+  padding: var(--space-6) var(--gutter);
+  overflow-y: auto;
 
   a {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 40px;
-    padding: 12px 0;
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-snug);
+    padding: var(--space-4) 0;
     border-bottom: 1px solid var(--line);
     display: flex;
-    gap: 16px;
+    gap: var(--space-4);
     align-items: baseline;
 
-    .n { font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+    .n { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--muted); }
     &.active { color: var(--yellow); }
   }
 `;

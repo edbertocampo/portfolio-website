@@ -64,80 +64,89 @@ const journey = [
 ];
 
 const Section = styled.section`
-  padding: clamp(80px, 12vw, 140px) 0;
+  padding: var(--section-y) 0;
 `;
 
 const Columns = styled.div`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(32px, 5vw, 64px);
+  gap: var(--space-8);
 
-  @media (max-width: 900px) { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 1023px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
 `;
 
 const Column = styled.div`
   h3.label {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: var(--fs-sm);
     font-weight: 500;
     color: var(--muted);
-    margin-bottom: 24px;
+    margin-bottom: var(--space-5);
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--space-3);
 
-    i { width: 10px; height: 10px; background: ${p => p.$color}; display: inline-block; }
+    i { width: 10px; height: 10px; border-radius: 2px; background: ${p => p.$color}; display: inline-block; }
   }
 `;
 
 const Track = styled.ol`
   list-style: none;
   position: relative;
-  padding-left: 32px;
+  padding-left: var(--space-6);
 
   .rail, .fill {
     position: absolute;
     left: 5px;
-    top: 6px;
-    bottom: 6px;
+    top: var(--space-2);
+    bottom: var(--space-2);
     width: 1px;
   }
   .rail { background: var(--line); }
   .fill { background: ${p => p.$color}; width: 2px; left: 4.5px; transform-origin: top; }
+
+  @media (max-width: 479px) { padding-left: var(--space-5); }
 `;
 
 const Item = styled.li`
   position: relative;
-  padding-bottom: 32px;
+  padding-bottom: var(--space-5);
 
   &:last-child { padding-bottom: 0; }
 
   &::before {
     content: '';
     position: absolute;
-    left: -32px;
-    top: 6px;
+    left: calc(-1 * var(--space-6));
+    top: var(--space-5);
     width: 11px;
     height: 11px;
+    border-radius: 3px;
     background: var(--bg);
     border: 2px solid ${p => p.$color};
+
+    @media (max-width: 479px) { left: calc(-1 * var(--space-5)); }
   }
 
   .card {
     border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
     background: var(--bg);
-    padding: 24px;
+    padding: var(--pad-card);
     transition: border-color 0.25s ease, transform 0.25s ease;
   }
   .card:hover { border-color: ${p => p.$color}; transform: translateX(4px); }
 
-  .range { font-size: 12px; color: var(--muted); }
-  h4 { font-size: 22px; margin: 8px 0 4px; }
-  .company { font-size: 13px; color: var(--text-2); margin-bottom: 16px; }
+  .range { font-size: var(--fs-xs); color: var(--muted); }
+  h4 { font-size: var(--fs-lg); line-height: var(--lh-snug); margin: var(--space-2) 0 var(--space-1); }
+  .company { font-size: var(--fs-sm); line-height: 1.5; color: var(--text-2); margin-bottom: var(--space-4); }
 
-  ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  li { font-size: 13px; line-height: 1.6; color: var(--text-2); padding-left: 18px; position: relative; }
-  li::before { content: '›'; position: absolute; left: 0; color: ${p => p.$color}; }
+  ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+  li { font-size: var(--fs-sm); line-height: 1.6; color: var(--text-2); padding-left: var(--space-5); position: relative; }
+  li::before { content: '›'; position: absolute; left: var(--space-1); color: ${p => p.$color}; }
 `;
 
 const Timeline = ({ label, color, items }) => {

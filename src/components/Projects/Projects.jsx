@@ -55,20 +55,22 @@ const projectsList = [
 ];
 
 const Section = styled.section`
-  padding: clamp(80px, 12vw, 140px) 0;
+  padding: var(--section-y) 0;
 `;
 
 const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: var(--space-5);
 
-  @media (max-width: 1000px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (max-width: 640px) { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 1023px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 639px) { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 `;
 
 const Card = styled(motion.article)`
   border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
   background: var(--bg);
   display: flex;
   flex-direction: column;
@@ -79,29 +81,45 @@ const Card = styled(motion.article)`
   .tab {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
-    padding: 12px 20px;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--pad-card);
     border-bottom: 1px solid var(--line);
-    font-size: 12px;
+    font-size: var(--fs-xs);
     color: var(--muted);
   }
-  .live { color: var(--ok); }
+  .live { color: var(--ok); white-space: nowrap; }
 
   .body {
-    padding: 24px 20px;
+    padding: var(--pad-card);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: var(--space-3);
     flex: 1;
   }
 
-  h3 { font-size: 26px; }
-  p { font-size: 14px; line-height: 1.7; color: var(--text-2); flex: 1; }
+  h3 { font-size: var(--fs-lg); line-height: var(--lh-snug); }
+  p { font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--text-2); flex: 1; }
 
-  .tags { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 12px; color: var(--muted); }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    margin-top: var(--space-1);
+  }
 
-  .links { display: flex; gap: 20px; font-size: 13px; }
-  .links a { padding: 6px 0; }
+  .links {
+    display: flex;
+    gap: var(--space-5);
+    font-size: var(--fs-sm);
+    margin-top: var(--space-1);
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
 `;
 
 const card = {
