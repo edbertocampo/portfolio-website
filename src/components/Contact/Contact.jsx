@@ -103,7 +103,7 @@ const Contact = () => {
               <Button as="button" type="button" $primary onClick={() => setIsModalOpen(true)}>Say Hello</Button>
               <Button href="https://github.com/edbertocampo" target="_blank" rel="noopener noreferrer"><FiGithub aria-hidden="true" /> github</Button>
               <Button href="https://www.linkedin.com/in/edbert-ocampo" target="_blank" rel="noopener noreferrer"><FiLinkedin aria-hidden="true" /> linkedin</Button>
-              <Button href="mailto:edbert.ocampo123@gmail.com"><FiMail aria-hidden="true" /> email</Button>
+              <Button href="mailto:02.ocampo.edbert@gmail.com"><FiMail aria-hidden="true" /> email</Button>
             </div>
           </Main>
           <Side>
